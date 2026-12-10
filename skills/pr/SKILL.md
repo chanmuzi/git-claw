@@ -77,25 +77,29 @@ Parse `$ARGUMENTS`:
 
 ## PR Title Convention
 
-Format: `{Type}: {description}`
+Format: `{type}: {description}` or `{type}({scope}): {description}`, the same Conventional Commits form as commit messages.
 
-### Type Prefixes (capitalize first letter: differs from commit messages)
+### Type Prefixes (always lowercase, same as commit messages)
 
 | Type | Purpose |
 |------|---------|
-| `Feat:` | New feature |
-| `Fix:` | Bug fix |
-| `Refactor:` | Code restructuring |
-| `Style:` | Formatting, linting, whitespace (no code change) |
-| `Perf:` | Performance improvement |
-| `Docs:` | Documentation |
-| `Test:` | Test changes |
-| `Chore:` | Maintenance |
-| `Hotfix:` | Urgent fix |
-| `Release:` | Release integration (e.g., `Release: {default-base} → {release-base} 통합 (v0.5.0)`) |
+| `feat` | New feature |
+| `fix` | Bug fix |
+| `refactor` | Code restructuring |
+| `style` | Formatting, linting, whitespace (no code change) |
+| `perf` | Performance improvement |
+| `docs` | Documentation |
+| `test` | Test changes |
+| `chore` | Maintenance |
+| `hotfix` | Urgent fix |
+| `release` | Release integration (e.g., `release: {default-base} → {release-base} 통합 (v0.5.0)`) |
+
+Add a scope in parentheses when the repository's recent PR or commit titles use one (e.g., `fix(notch): ...`).
 
 Write the description in the language configured in the project's AGENTS.md (or CLAUDE.md as fallback).
 If no language is configured, follow the user's conversational language.
+
+When the target repository documents its own PR title format (CONTRIBUTING.md, AGENTS.md, a PR template), follow that format and its language instead, as with any project convention. This matters most for a PR to a repository you do not own.
 
 ### Writing rules (shared across commit, pr, issue, review-reply, code-review, handoff)
 
@@ -109,22 +113,22 @@ If no language is configured, follow the user's conversational language.
 
 ## Label System
 
-Assign a type label to the PR based on its title prefix. This label scheme is shared with the `/issue` skill for project-wide consistency. The core labels are identical; `/issue` additionally defines `enhancement` for improvement requests.
+Assign a type label to the PR based on its title's type. This label scheme is shared with the `/issue` skill for project-wide consistency. The core labels are identical; `/issue` additionally defines `enhancement` for improvement requests.
 
 ### Type Labels
 
-| Label | Color | PR type prefix |
-|-------|-------|----------------|
-| `feature` | `0075ca` | `Feat:` |
-| `bug` | `d73a4a` | `Fix:` |
-| `refactor` | `d4c5f9` | `Refactor:` |
-| `style` | `c5def5` | `Style:` |
-| `perf` | `f9d0c4` | `Perf:` |
-| `docs` | `5319e7` | `Docs:` |
-| `test` | `bfd4f2` | `Test:` |
-| `chore` | `e4e669` | `Chore:` |
-| `hotfix` | `b60205` | `Hotfix:` |
-| `release` | `1d76db` | `Release:` |
+| Label | Color | PR type |
+|-------|-------|---------|
+| `feature` | `0075ca` | `feat` |
+| `bug` | `d73a4a` | `fix` |
+| `refactor` | `d4c5f9` | `refactor` |
+| `style` | `c5def5` | `style` |
+| `perf` | `f9d0c4` | `perf` |
+| `docs` | `5319e7` | `docs` |
+| `test` | `bfd4f2` | `test` |
+| `chore` | `e4e669` | `chore` |
+| `hotfix` | `b60205` | `hotfix` |
+| `release` | `1d76db` | `release` |
 
 ### Priority Labels (optional: assign only if the user specifies)
 
@@ -213,7 +217,7 @@ Collect all merged PRs since the last release:
 gh pr list --state merged --base {default-base} --limit 30 --json number,title --jq '.[] | "- #\(.number) \(.title)"'
 ```
 
-Title format: `Release: {default-base} → {release-base} 통합 (vX.Y.Z)`
+Title format: `release: {default-base} → {release-base} 통합 (vX.Y.Z)`
 
 ```markdown
 ## 개요
@@ -289,7 +293,7 @@ flowchart LR
       - Check recent git tags: `git tag --sort=-v:refname | head -5`
    c. Analyze included changes (via merged PR titles or commit messages) and recommend a semver bump:
       - Breaking changes → major
-      - New features (`Feat:`, `feat:`) → minor
+      - New features (`feat:`, also older titles written `Feat:`) → minor
       - Fixes, refactors, docs, etc. → patch
    d. Present the detected current version, the recommended next version, and the reasoning to the user. Confirm before proceeding.
 

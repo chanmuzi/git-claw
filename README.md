@@ -289,9 +289,9 @@ All commands write output (commit messages, PR titles/body, issue titles/body) i
 |------|--------|---------|
 | Commit | `{type}: {desc}` (lowercase) | `feat: 멀티턴 컨텍스트 유지 기능 추가` |
 | Branch | `{type}/{kebab-case}` (English) | `feat/multiturn-context-persistence` |
-| PR Title | `{Type}: {desc}` (capitalized) | `Feat: 멀티턴 컨텍스트 유지 기능 추가` |
+| PR Title | `{type}: {desc}` (lowercase, same as commits) | `feat: 멀티턴 컨텍스트 유지 기능 추가` |
 | Issue Title | `{desc}` (no type prefix) | `E2E 실험에서 non-default retrieval index snapshot 지원` |
-| Release PR | `Release: dev → main 통합 (vX.Y.Z)` | `Release: dev → main 통합 (v0.4.1)` |
+| Release PR | `release: dev → main 통합 (vX.Y.Z)` | `release: dev → main 통합 (v0.4.1)` |
 
 ## Integration with CLAUDE.md
 
@@ -301,8 +301,8 @@ Add the following to your global `~/.claude/CLAUDE.md` to reference these conven
 ## Git Conventions
 - Commit: `{type}: {description}` (lowercase prefix: feat, fix, refactor, style, docs, test, perf, chore, hotfix)
 - Branch: `{type}/{english-kebab-case}` (feat/, fix/, refactor/, docs/, hotfix/)
-- PR title: `{Type}: {description}` (capitalized prefix: Feat, Fix, Refactor, Perf, etc.)
-- Release PR: `Release: dev → main 통합 (vX.Y.Z)`
+- PR title: `{type}: {description}` (same lowercase prefix as commits; a repository's own PR title rule wins)
+- Release PR: `release: dev → main 통합 (vX.Y.Z)`
 - Use `/commit`, `/pr`, `/pr release`, `/issue`, `/review-reply`, `/code-review`, `/handoff`, `/explain-diff`, `/micro-world`, `/visual-doc`, `/eli5` commands for full workflows
 ```
 

@@ -289,9 +289,9 @@ diff, 커밋, 브랜치, PR을 위한 self-contained 인터랙티브 HTML 설명
 |------|------|------|
 | Commit | `{type}: {설명}` (소문자) | `feat: 멀티턴 컨텍스트 유지 기능 추가` |
 | Branch | `{type}/{kebab-case}` (영어) | `feat/multiturn-context-persistence` |
-| PR 제목 | `{Type}: {설명}` (대문자) | `Feat: 멀티턴 컨텍스트 유지 기능 추가` |
+| PR 제목 | `{type}: {설명}` (소문자, 커밋과 같음) | `feat: 멀티턴 컨텍스트 유지 기능 추가` |
 | Issue 제목 | `{설명}` (type prefix 없음) | `E2E 실험에서 non-default retrieval index snapshot 지원` |
-| Release PR | `Release: dev → main 통합 (vX.Y.Z)` | `Release: dev → main 통합 (v0.4.1)` |
+| Release PR | `release: dev → main 통합 (vX.Y.Z)` | `release: dev → main 통합 (v0.4.1)` |
 
 ## CLAUDE.md 연동
 
@@ -301,8 +301,8 @@ diff, 커밋, 브랜치, PR을 위한 self-contained 인터랙티브 HTML 설명
 ## Git Conventions
 - Commit: `{type}: {description}` (소문자 prefix: feat, fix, refactor, style, docs, test, perf, chore, hotfix)
 - Branch: `{type}/{english-kebab-case}` (feat/, fix/, refactor/, docs/, hotfix/)
-- PR title: `{Type}: {description}` (대문자 prefix: Feat, Fix, Refactor, Perf 등)
-- Release PR: `Release: dev → main 통합 (vX.Y.Z)`
+- PR title: `{type}: {description}` (커밋과 같은 소문자 prefix. 저장소에 자체 PR 제목 규칙이 있으면 그것을 따름)
+- Release PR: `release: dev → main 통합 (vX.Y.Z)`
 - `/commit`, `/pr`, `/pr release`, `/issue`, `/review-reply`, `/code-review`, `/handoff`, `/explain-diff`, `/micro-world`, `/visual-doc`, `/eli5` 커맨드로 전체 워크플로우 실행
 ```
 

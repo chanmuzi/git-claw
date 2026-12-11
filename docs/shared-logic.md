@@ -58,9 +58,9 @@
 
 ### 5. 공유 디자인 규칙
 
-- 범위: 공유 디자인 규칙 (제목 `word-break: keep-all`, 장식 그라데이션 금지, em-dash, en-dash, 가운뎃점 금지, 배경 대비 색상, 비교는 행으로 쌓고 좌우 배치는 렌더 측정을 통과할 때만, 자연스러운 한국어, 소스가 영어로 쓰는 용어는 영어 그대로(`A term the source writes in English`, 2026-11-26), 비유와 번역투 금지, 라이트/다크 전환 버튼, 코드 블록)
+- 범위: 공유 디자인 규칙 (제목 `word-break: keep-all`, 장식 그라데이션 금지, em-dash, en-dash, 가운뎃점 금지, 배경 대비 색상, 비교는 행으로 쌓고 좌우 배치는 렌더 측정을 통과할 때만, 자연스러운 한국어, 소스가 영어로 쓰는 용어는 영어 그대로(`A term the source writes in English`, 2026-11-26), 비유와 번역투 금지, 라이트/다크 전환 버튼, 코드 블록, 인쇄 출력)
 - 관련 스킬: `visual-doc`, `explain-diff`, `micro-world`, `eli5`
-- HTML 산출물을 내는 네 스킬 공통. 한쪽 규칙 수정 시 나머지 세 스킬의 SKILL.md와 템플릿도 함께 갱신. 전환 버튼(`.theme-btn` CSS와 마크업, `<head>` 테마 스크립트)과 코드 블록 CSS(`code block (SHARED` 주석으로 시작하는 블록: `.codeblock`, `sx-*` 구문 강조, 가로 스크롤)는 네 템플릿에 같은 코드로 들어 있으므로 한 곳을 고치면 나머지도 맞춘다. explain-diff의 diff 줄 규칙(`.ln.add`/`.ln.del`/`.sign`)은 그 템플릿 전용이고, eli5 근거 카드의 diff 형태(`.ev .ln.add`/`.ln.del`/`.sign`)는 같은 색과 같은 뜻을 쓰되 선택자가 다르다. 다크 토큰은 "두 번 정의하고 두 블록을 같게 유지"하는 구조만 공통이고 값은 템플릿마다 의도적으로 다르다 (explain-diff, micro-world의 다크 `--gray25`와 `--surface`, `--on-accent`, `--track`, explain-diff의 버튼 고정 기준 폭 1000px). 다른 템플릿의 다크 블록을 통째로 복사해 맞추지 않는다. 정본: docs/decisions/2026-07-html-shared-design-rules.md
+- HTML 산출물을 내는 네 스킬 공통. 한쪽 규칙 수정 시 나머지 세 스킬의 SKILL.md와 템플릿도 함께 갱신. 전환 버튼(`.theme-btn` CSS와 마크업, `<head>` 테마 스크립트)과 코드 블록 CSS(`code block (SHARED` 주석으로 시작하는 블록: `.codeblock`, `sx-*` 구문 강조, 가로 스크롤)는 네 템플릿에 같은 코드로 들어 있으므로 한 곳을 고치면 나머지도 맞춘다. 인쇄 블록(`print (SHARED` 주석으로 시작하는 CSS 블록과 테마 스크립트 끝의 인쇄 처리)도 같은 코드이고 `zoom` 값만 템플릿의 본문 열 폭에 따라 다르다(703 / 열 폭, 열 폭을 바꾸면 같이 바꾼다). 네 SKILL.md에는 `Prints as it reads` 항목이 같은 글로 들어 있다. explain-diff의 diff 줄 규칙(`.ln.add`/`.ln.del`/`.sign`)은 그 템플릿 전용이고, eli5 근거 카드의 diff 형태(`.ev .ln.add`/`.ln.del`/`.sign`)는 같은 색과 같은 뜻을 쓰되 선택자가 다르다. 다크 토큰은 "두 번 정의하고 두 블록을 같게 유지"하는 구조만 공통이고 값은 템플릿마다 의도적으로 다르다 (explain-diff, micro-world의 다크 `--gray25`와 `--surface`, `--on-accent`, `--track`, explain-diff의 버튼 고정 기준 폭 1000px). 다른 템플릿의 다크 블록을 통째로 복사해 맞추지 않는다. 정본: docs/decisions/2026-07-html-shared-design-rules.md
 
 ### 6. 문장 규칙
 

@@ -7,7 +7,7 @@
 |---|---|---|---|
 | [2026-07-project-doc-adapter.md](./2026-07-project-doc-adapter.md) | `AGENTS.md` 정본과 `CLAUDE.md` adapter | 저장소 전체 | 확정 |
 | [2026-07-explain-diff-micro-world-design.md](./2026-07-explain-diff-micro-world-design.md) | 두 스킬의 디자인 토큰, 산출물 구조, 퀴즈 규격 | explain-diff, micro-world | 확정 |
-| [2026-07-html-shared-design-rules.md](./2026-07-html-shared-design-rules.md) | visual-doc의 두 층 구조와 HTML 스킬 공유 디자인 규칙 (전환 버튼, 코드 블록, 문장 규칙, 렌더 측정) | HTML 스킬 4개 | 확정, 개정 8건 |
+| [2026-07-html-shared-design-rules.md](./2026-07-html-shared-design-rules.md) | visual-doc의 두 층 구조와 HTML 스킬 공유 디자인 규칙 (전환 버튼, 코드 블록, 문장 규칙, 렌더 측정, 인쇄 출력) | HTML 스킬 4개 | 확정, 개정 9건 |
 | [2026-08-eli5.md](./2026-08-eli5.md) | eli5 결정의 현재 상태와 개정 목록 | eli5 | 확정 |
 | [2026-08-eli5-history.md](./2026-08-eli5-history.md) | eli5 원본 결정과 개정 본문 30건 | eli5 | 기록 |
 | [2026-10-heading-hierarchy.md](./2026-10-heading-hierarchy.md) | 제목 규칙, 산출물 언어 구성안, 위치 표시 | 스킬 10개 | 확정 |

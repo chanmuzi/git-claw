@@ -3,6 +3,7 @@
 ## Unreleased
 
 **Added**
+- `/eli5`, `/visual-doc`, `/explain-diff`, `/micro-world` 인쇄 출력: 브라우저의 인쇄나 PDF 저장이 A4, 본문 열에 맞춘 축소, 배경색 인쇄, 라이트 테마, 펼친 `<details>`로 나오고 제목과 그림, 표의 행에서 쪽이 나뉘지 않는다. 템플릿의 `print (SHARED` 블록과 테마 스크립트의 인쇄 처리. 배경: docs/decisions/2026-07-html-shared-design-rules.md (개정 2026-12-11)
 - `/eli5` 참고 절 접기: 결론(표지, 정리, 형광 마무리 줄, 판정표 링크)이 기대지 않고 대가 절이 아니며 뒤 절에 필요 없는 절만, 긴 페이지에서 `details.beat`로 접는다. 요약 줄 오른쪽에 `참고, {내용}`. 설명용 배치를 그린 그림은 예시 머리줄을 단다. 배경: docs/decisions/2026-08-eli5-history.md (개정 2026-11-27 3차)
 
 **Changed**

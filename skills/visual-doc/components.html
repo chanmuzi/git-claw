@@ -92,6 +92,21 @@
   .theme-btn svg{ width:18px; height:18px; display:block; }
   @media (min-width:1080px){ .theme-btn{ position:fixed; top:20px; right:28px; } }
   @media print{ .theme-btn{ display:none; } }
+
+  /* ── print (SHARED: same code in all four HTML skills, only the zoom value differs) ──
+     "Print or save as PDF" gives the page as it reads on a desktop screen. A4 with 12mm margins leaves 703px of width;
+     zoom = 703 / this template's column width (800px), rounded down, so a table or a figure that fits the column is not cut at the right edge.
+     Colors and tints print as on screen, the sheet is always the light theme (the theme script sets it for the print),
+     every <details> prints open, a heading, a figure or a table row is not split from what belongs with it,
+     and the fixed progress bar is left out (a fixed element repeats on every sheet). */
+  @page{ size:A4; margin:12mm; }
+  @media print{
+    html{ zoom:.87; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    details::details-content{ content-visibility:visible !important; display:block !important; block-size:auto !important; }
+    h1, h2, h3, h4, summary{ break-after:avoid; }
+    tr, figure, .fig, .close{ break-inside:avoid; }
+    .progress{ display:none; }
+  }
   a{ color:var(--chip-ink); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--chip-ink) 35%, transparent); }
   a:hover{ border-bottom-color:var(--chip-ink); }
 
@@ -464,6 +479,7 @@
     -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
   }
   .lightbox.open{ display:block; }
+  @media print{ .lightbox{ display:none !important; } }   /* fixed overlay: left open, it would cover every sheet */
   .lightbox .lb-stage{ position:absolute; inset:0; overflow:hidden; cursor:grab; touch-action:none; }
   .lightbox .lb-stage.dragging{ cursor:grabbing; }
   .lightbox .lb-inner{
@@ -500,6 +516,21 @@
     var next = isDark() ? "light" : "dark";
     root.setAttribute("data-theme", next);
     try{ localStorage.setItem(KEY, next); }catch(e){}
+  });
+  /* print (SHARED): the sheet is always light and every <details> prints open (for browsers without ::details-content); both are put back after. */
+  var printing = false, heldTheme = null;
+  window.addEventListener("beforeprint", function(){
+    if (printing) return;
+    printing = true;
+    heldTheme = root.getAttribute("data-theme");
+    root.setAttribute("data-theme", "light");
+    [].forEach.call(document.querySelectorAll("details:not([open])"), function(d){ d.open = true; d.setAttribute("data-print-open", ""); });
+  });
+  window.addEventListener("afterprint", function(){
+    if (!printing) return;
+    printing = false;
+    if (heldTheme === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", heldTheme);
+    [].forEach.call(document.querySelectorAll("details[data-print-open]"), function(d){ d.open = false; d.removeAttribute("data-print-open"); });
   });
 })();
 </script>

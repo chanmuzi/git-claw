@@ -66,6 +66,7 @@ Read `template.html` from this skill's base directory. It carries the full desig
 - Delete every `REPEAT` / `FIGURE SLOT` comment (both the interactive slot in Part 1 and the `FLOW FIGURE SLOT` in the theme card) once its block is filled or dropped.
 - Before writing the file, grep your output for `{{`: a surviving placeholder means an unfilled slot.
 - Confirm all three parts of the toggle survived: `grep -c '<button type="button" class="theme-btn"'`, `grep -c '\.theme-btn{'`, and `grep -c 'git-claw-doc-theme'` must each print at least 1 (a bare `theme-btn` match can be prose that merely mentions it).
+- **Prints as it reads.** The template's `print (SHARED` CSS block and the print handlers at the end of the theme `<script>` make "Print or save as PDF" give an A4 page scaled to the desktop column, in the light theme, with colors printed, every `<details>` open and the fixed progress bar left out. Keep both verbatim, with the template's own zoom value. A fixed or sticky element you add yourself gets `@media print{ display:none; }`, because it repeats on every sheet. Before finishing, `grep -c 'print (SHARED'` must print 2 (the CSS block and the script comment).
 - If you wrote any CSS or inline `style` of your own, re-read it for a literal `#fff`, a hex color, or an `rgba(`: every color comes from a token. (The `:root` token blocks contain literals by design, so a whole-file grep for these is not a usable check.)
 
 ### Writing style

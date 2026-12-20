@@ -30,8 +30,16 @@
   ```
 - main push 후 Codex 동기화 (**`npx skills update` 사용 금지: 직접 복사**):
   - `npx skills`는 자동 갱신되지 않고, update 계열 명령이 install 형태를 universal(`~/.agents/skills`)로 바꿔놓는 경우가 있다. 그렇게 되면 Claude Code에 plugin install과 symlink가 동시에 잡혀 **동일 skill이 중복 노출된다** (2026-04-25 실제 사고). `docs/ops/skills-cli.md` 참조.
-  - 이 저장소의 Codex install은 **Codex 전용**(`~/.codex/skills`)이다. 이 형태를 유지하려면 marketplace에서 직접 복사하고 `.installed-ref`를 수동 기록한다.
+  - harness가 관리하지 않는 환경의 Codex install은 **Codex 전용**(`~/.codex/skills`)이다. 이 형태를 유지하려면 marketplace에서 직접 복사하고 `.installed-ref`를 수동 기록한다.
   - Codex CLI는 세션 시작 시 skill 목록을 캐싱하므로 동기화 후 **세션 재시작** 필요.
+  - **사본이 `~/.agents/skills`에 있고 `.harness-repo` 파일이 있는 환경**(`chanmuzi-agent-harness`가 관리, 2026-12부터)에서는 아래 2번의 직접 복사를 하지 않는다. 그 사본은 일반 Codex와 Orca 계정이 같이 읽는 한 곳이라 `~/.codex/skills`에 복사하면 같은 스킬이 두 군데 생긴다. 아래 1번으로 `.installed-ref`가 어디 있는지 먼저 확인하고, `[universal]`로 나오면서 `.harness-repo`가 있으면 harness의 스크립트로 갱신한다 (2026-12-21, 이 문서대로 복사하기 전에 발견):
+  ```bash
+  H=$CHANMUZI_AGENT_HARNESS_HOME
+  ENTRY=$(jq -c '.[] | select(.repo=="chanmuzi/git-claw")' "$H/codex/external-skills.json")
+  python3 "$H/codex/scripts/git-claw-skills.py" "$ENTRY" --sha "$(git -C "$MKT" rev-parse HEAD)"   # MKT는 아래 2번의 marketplace 경로. 설치와 보정을 같이 한다
+  python3 "$H/codex/scripts/git-claw-skills.py" "$ENTRY" --check                                  # 스킬마다 OK가 나와야 한다
+  ```
+  `.harness-repo`가 없는 `~/.agents/skills` 사본은 `npx skills`가 만든 universal install이다. `docs/ops/skills-cli.md`의 복구 절차를 따른다.
   - Codex 사본을 고쳐 쓰는 환경(예: `chanmuzi-agent-harness`의 `normalize-git-claw.py`가 서명 문구를 Codex용으로 바꾼다)에서는 복사가 그 수정을 지운다. 아래 2번은 복사한 스킬마다 보정 스크립트를 다시 돌리고, 스크립트가 없는 환경에서는 그 줄을 건너뛴다 (2026-11-13, 2026-11-16에 보정이 지워져 harness `check.sh`가 실패했다).
   ```bash
   # 1. 동기화 상태 확인

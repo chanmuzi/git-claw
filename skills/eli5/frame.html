@@ -190,6 +190,14 @@
   .sub-h .deck{ margin-bottom:0; }
   /* a folded reference beat (SKILL.md "A reference beat may fold"): a details.beat element whose summary is the beat's .sub-h with
      `참고, {what is inside}` at the right edge. A triangle before the number shows it opens; the beat's other blocks are as usual. */
+  /* status mark (SKILL.md "상태 표시는 제목만으로 내용의 상태를 알 수 없을 때만 붙인다"): after the heading text and on the same outline row, only on a page
+     that mixes states. .st on a section heading: the decision state of the whole section (a filled chip in the caution color).
+     .st.k on a beat heading: what kind of thing that one figure is (a gray outline chip). No fixed word list; the default state carries no mark. */
+  .st{ display:inline-block; vertical-align:3px; margin-left:10px; padding:0 8px; height:22px; line-height:22px; border-radius:4px;
+       font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:0; color:var(--cost); background:var(--amber-soft); white-space:nowrap; }
+  .st.k{ background:transparent; color:var(--sub); font-weight:500; box-shadow:inset 0 0 0 1px var(--n300); }
+  .sub-h h3 .st{ vertical-align:2px; height:20px; line-height:20px; font-size:11.5px; }
+  .outline .st{ vertical-align:1px; margin-left:8px; height:19px; line-height:19px; font-size:11px; }
   details.beat > summary{ list-style:none; cursor:pointer; }
   details.beat > summary::-webkit-details-marker{ display:none; }
   details.beat > summary .sub-h{ margin:0; }
@@ -239,8 +247,8 @@
 
   /* ── notes: a label column, one row per badge in the drawing (SKILL.md "The word budget") ──
      dt: the mark the figure uses (.m, .cap, .sw) and the part's name as the figure prints it; dd: the predicate only.
-     The label column is as wide as its longest label up to 10em and wraps past that; below 600px each label sits above its line. */
-  .kv{ display:grid; grid-template-columns:fit-content(10em) minmax(0,1fr); column-gap:24px; margin:16px 0 0; font-size:14.5px; line-height:1.7; }
+     The label column is as wide as its longest label up to 16em and wraps past that; below 600px each label sits above its line. */
+  .kv{ display:grid; grid-template-columns:fit-content(16em) minmax(0,1fr); column-gap:24px; margin:16px 0 0; font-size:14.5px; line-height:1.7; }
   .kv > dt, .kv > dd{ margin:0; padding:9px 0; border-top:1px solid var(--line); min-width:0; }
   .kv > dt:first-of-type, .kv > dt:first-of-type + dd{ border-top:none; padding-top:2px; }
   .kv > dt{ font-size:13px; font-weight:600; line-height:1.85; color:var(--brand-ink); word-break:keep-all; overflow-wrap:anywhere; }
@@ -255,7 +263,7 @@
   .kv > dd{ color:var(--sub); word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
   .kv > dd b{ color:var(--ink); font-weight:600; }
   @media (max-width:600px){ .kv{ grid-template-columns:minmax(0,1fr); } .kv > dt{ padding-bottom:0; } .kv > dd{ border-top:none !important; padding-top:2px; } }
-  /* terms no figure shows (SKILL.md "Terms that no figure shows"): one heading over a label column */
+  /* terms block: removed 2026-12-21 (SKILL.md "A term is explained in the sentence that first uses it"). New pages have none; the CSS stays so older pages render. */
   .terms-h{ font-size:12.5px; font-weight:600; color:var(--faint); padding-bottom:6px; border-bottom:1px solid var(--line-soft); }
   .terms-h + .kv{ margin-top:8px; }
   /* links (SKILL.md "References inside the page are links"): body text in the brand color with a thin underline, never a chip.
@@ -741,13 +749,6 @@
 <div class="shell">
 
   <!-- SECTION 1 (beat 하나뿐인 섹션: class="sec-top single", .sub-h 없음). 번호는 .sec-no에 숫자만 넣는다(프레임이 `1. 제목` 한 줄로 그린다). 제목 글자에는 숫자를 넣지 않는다. -->
-  <!-- 선택: 그림이 그리지 않는 용어가 있을 때 (SKILL.md "Terms that no figure shows"). 두 장 이상에서 쓰는 말은 결론이 아닌 첫 절의 h2 바로 다음, 첫 beat 앞에 한 번 둔다.
-    <div class="beat" id="terms">
-      <div class="terms-h">이 문서에서 쓰는 말</div>
-      <dl class="kv">
-        <dt>{용어}</dt><dd>{뜻 한두 문장.}</dd>
-      </dl>
-    </div> -->
   <section class="sec-top single" id="g1">
     <div class="sec-no"><b>1</b></div>
     <h2>{그림의 대상을 말하는 짧은 명사구, 20자 안팎}</h2>
@@ -884,6 +885,8 @@
   <section class="sec-top" id="g2">
     <div class="sec-no"><b>2</b></div>
     <h2>{상위 섹션의 대상, 짧은 명사구}</h2>
+    <!-- 선택: 상태가 섞인 페이지에서만 (SKILL.md "상태 표시는 제목만으로 내용의 상태를 알 수 없을 때만 붙인다"). 제목 글 뒤와 차례의 같은 줄에 같은 표시를 둔다:
+      <h2>{제목}<span class="st">{제안, 실험 뒤 결정}</span></h2>   <h3>{제목}<span class="st k">{기대 효과}</span></h3>   차례: <a href="#g3">{제목}</a><span class="st">{…}</span> -->
     <div class="beat" id="b21">
       <div class="sub-h"><div class="sub-no">2-1</div><h3>{짧은 명사구}</h3></div>
       <figure class="fig">

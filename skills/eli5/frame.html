@@ -188,16 +188,16 @@
   .sub-no::after{ content:"."; }
   .sub-h h3{ font-size:17.5px; font-weight:700; letter-spacing:-0.025em; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; margin:0; }
   .sub-h .deck{ margin-bottom:0; }
-  /* a folded reference beat (SKILL.md "A reference beat may fold"): a details.beat element whose summary is the beat's .sub-h with
-     `참고, {what is inside}` at the right edge. A triangle before the number shows it opens; the beat's other blocks are as usual. */
   /* status mark (SKILL.md "상태 표시는 제목만으로 내용의 상태를 알 수 없을 때만 붙인다"): after the heading text and on the same outline row, only on a page
-     that mixes states. .st on a section heading: the decision state of the whole section (a filled chip in the caution color).
-     .st.k on a beat heading: what kind of thing that one figure is (a gray outline chip). No fixed word list; the default state carries no mark. */
+     that mixes states. The look follows the meaning, not the heading level: .st is a decision state (a filled chip in the caution color; usually on a section heading),
+     .st.k is what kind of thing one figure is (a gray outline chip; usually on a beat heading, on the h2 of a single-beat section). No fixed word list; the default state carries no mark. */
   .st{ display:inline-block; vertical-align:3px; margin-left:10px; padding:0 8px; height:22px; line-height:22px; border-radius:4px;
        font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:0; color:var(--cost); background:var(--amber-soft); white-space:nowrap; }
   .st.k{ background:transparent; color:var(--sub); font-weight:500; box-shadow:inset 0 0 0 1px var(--n300); }
   .sub-h h3 .st{ vertical-align:2px; height:20px; line-height:20px; font-size:11.5px; }
   .outline .st{ vertical-align:1px; margin-left:8px; height:19px; line-height:19px; font-size:11px; }
+  /* a folded reference beat (SKILL.md "A reference beat may fold"): a details.beat element whose summary is the beat's .sub-h with
+     `참고, {what is inside}` at the right edge. A triangle before the number shows it opens; the beat's other blocks are as usual. */
   details.beat > summary{ list-style:none; cursor:pointer; }
   details.beat > summary::-webkit-details-marker{ display:none; }
   details.beat > summary .sub-h{ margin:0; }

@@ -188,14 +188,13 @@
   .sub-no::after{ content:"."; }
   .sub-h h3{ font-size:17.5px; font-weight:700; letter-spacing:-0.025em; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; margin:0; }
   .sub-h .deck{ margin-bottom:0; }
-  /* status mark (SKILL.md "상태 표시는 제목만으로 내용의 상태를 알 수 없을 때만 붙인다"): after the heading text and on the same outline row, only on a page
-     that mixes states. The look follows the meaning, not the heading level: .st is a decision state (a filled chip in the caution color; usually on a section heading),
-     .st.k is what kind of thing one figure is (a gray outline chip; usually on a beat heading, on the h2 of a single-beat section). No fixed word list; the default state carries no mark. */
-  .st{ display:inline-block; vertical-align:3px; margin-left:10px; padding:0 8px; height:22px; line-height:22px; border-radius:4px;
-       font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:0; color:var(--cost); background:var(--amber-soft); white-space:nowrap; }
-  .st.k{ background:transparent; color:var(--sub); font-weight:500; box-shadow:inset 0 0 0 1px var(--n300); }
-  .sub-h h3 .st{ vertical-align:2px; height:20px; line-height:20px; font-size:11.5px; }
-  .outline .st{ vertical-align:1px; margin-left:8px; height:19px; line-height:19px; font-size:11px; }
+  /* status mark (SKILL.md "상태 표시는 제목만으로 내용의 상태를 알 수 없을 때만 붙인다"): a bracketed word before the heading text and before the title on
+     the same outline row, only on a page that mixes states. It is part of the heading: same font, size and weight, only the color differs, and the
+     brackets are written as text inside the span (`[확인 전]`). .st is a decision state (caution color; usually on a section heading), .st.k is what kind
+     of thing one figure is (secondary color; usually on a beat heading, on the h2 of a single-beat section). No fixed word list; the default state
+     carries no mark. Pages before 2026-12-21 (2) put a chip after the heading; this rule replaces it. */
+  .st{ margin-right:.35em; font:inherit; letter-spacing:inherit; color:var(--cost); white-space:nowrap; }
+  .st.k{ color:var(--sub); }
   /* a folded reference beat (SKILL.md "A reference beat may fold"): a details.beat element whose summary is the beat's .sub-h with
      `참고, {what is inside}` at the right edge. A triangle before the number shows it opens; the beat's other blocks are as usual. */
   details.beat > summary{ list-style:none; cursor:pointer; }
@@ -263,6 +262,25 @@
   .kv > dd{ color:var(--sub); word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
   .kv > dd b{ color:var(--ink); font-weight:600; }
   @media (max-width:600px){ .kv{ grid-template-columns:minmax(0,1fr); } .kv > dt{ padding-bottom:0; } .kv > dd{ border-top:none !important; padding-top:2px; } }
+  /* items as a label column (SKILL.md "A table cell is a phrase": half or more items need a sentence, so there is no table). dd opens with the item's
+     values on one line (.vl), then the sentence. .kv-h is the header row naming what the values are; .kv-g a group heading over two to four items, no count;
+     .n the number of an item the page points at later. .vl .go / .vl .else mark the condition to go on and what to do otherwise. */
+  .kv > .kv-h{ padding:0 0 6px; border-top:none; border-bottom:1px solid var(--n300); font-size:11.5px; font-weight:600; letter-spacing:.03em; line-height:1.5; color:var(--faint); }
+  .kv > .kv-h + dt, .kv > .kv-h + dt + dd{ border-top:none; }
+  .kv-list{ display:grid; grid-template-columns:fit-content(16em) minmax(0,1fr); column-gap:24px; }   /* the groups share one label width: each .kv is a subgrid */
+  .kv-list > *{ grid-column:1 / -1; min-width:0; }
+  .kv-list > .kv{ display:grid; grid-template-columns:subgrid; }
+  .kv-list > .kv-g:first-child{ margin-top:0; }
+  .kv-g{ margin:22px 0 0; padding-bottom:6px; border-bottom:1px solid var(--n300); font-size:13.5px; font-weight:600; letter-spacing:-0.01em; line-height:1.45; color:var(--sub); word-break:keep-all; }
+  .kv-g + .kv{ margin-top:10px; }
+  .kv-g + .res{ margin-top:8px; }
+  @media (max-width:600px){ .kv-list{ grid-template-columns:minmax(0,1fr); } }
+  .kv > dt .n{ display:inline-block; min-width:1.4em; font-weight:600; color:var(--ink); }
+  .vl{ display:block; color:var(--ink); font-weight:400; }
+  .vl .ar{ margin:0 8px; color:var(--faint); font-weight:400; }
+  .vl .go, .vl .else{ display:inline-block; margin-right:6px; padding:0 7px; border-radius:4px; font-size:11.5px; font-weight:700; line-height:1.6; vertical-align:1px; }
+  .vl .go{ color:color-mix(in srgb, var(--green) 70%, var(--ink)); background:var(--green-soft); }
+  .vl .else{ margin-left:10px; color:var(--cost); background:var(--amber-soft); }
   /* terms block: removed 2026-12-21 (SKILL.md "A term is explained in the sentence that first uses it"). New pages have none; the CSS stays so older pages render. */
   .terms-h{ font-size:12.5px; font-weight:600; color:var(--faint); padding-bottom:6px; border-bottom:1px solid var(--line-soft); }
   .terms-h + .kv{ margin-top:8px; }
@@ -873,6 +891,19 @@
         <dt><span class="m">1</span>{들어오는 것}</dt><dd>{무엇인지와 그림이 보여주지 못한 조건 하나.}</dd>
         <dt><span class="m code">2</span>{좁은 관문}</dt><dd>{하는 일 한두 문장. 근거 카드가 있는 배지는 라벨에서도 같은 터미널 모양.}</dd>
       </dl>
+      <!-- 항목 목록 (SKILL.md "A table cell is a phrase"): 설명이 필요한 항목이 절반 이상이면 표 없이 이 모양. 한 항목은 한 곳에만.
+           5개를 넘으면 독자에게 미치는 영향으로 묶고(.kv-g, 숫자 없음), 설명이 없는 항목은 끝의 짧은 표 하나로. 나중에 가리킬 항목만 번호(.n).
+           묶음과 끝의 표는 .kv-list 하나에 넣어 값 줄이 같은 세로선에서 시작하게 한다. 이 목록이 그 beat의 그림이다.
+      <div class="kv-list">
+      <h4 class="kv-g">{묶음: 결과가 달라지는 것}</h4>
+      <dl class="kv">
+        <dt class="kv-h">항목</dt><dd class="kv-h">{지금} → {바꾼 뒤}</dd>
+        <dt>{항목 이름}</dt><dd><span class="vl">{지금 값}<span class="ar">→</span>{바꾼 뒤 값}</span>{설명 1~2문장.}</dd>
+        <dt><span class="n">1</span>{확인할 것}</dt><dd><span class="vl"><span class="go">진행</span>{조건}<span class="else">아니면</span>{할 일}</span>{설명.}</dd>
+      </dl>
+      <h4 class="kv-g">{묶음: 단위만 옮겨 가는 것}</h4>
+      <table class="res"><thead><tr><th>{항목}</th><th>{지금 → 바꾼 뒤}</th></tr></thead><tbody><tr><td>{이름}</td><td>{값} → {값}</td></tr></tbody></table>
+      </div> -->
       <!-- 선택: 해설에 다 못 담는 조건이나 예외가 있을 때만. 접힌 채로 나오고, 요약 줄이 안에 무엇이 있는지 말한다. 3문장까지, 그림의 숫자는 다시 쓰지 않는다.
       <details class="more"><summary>{무엇을 설명하는지 한 마디: 예외 2건, 왜 2차 호출이 기준인지}</summary><p>{조건이나 예외 1~3문장, 해요체}</p></details> -->
       <!-- 마무리 줄. 해설 목록 뒤에서는 항상 배지로 시작한다. 형광 배지(lab)는 맨 끝 정리 머리 문장이 다시 말하는 줄에만, 그 밖의 줄은 테두리 배지(lab q)이고 문구는 그 줄이 무엇인지 주제의 말로 1~3단어. 확인하지 못한 것이 있으면 그 앞에 lab warn 줄 하나 -->
@@ -885,8 +916,8 @@
   <section class="sec-top" id="g2">
     <div class="sec-no"><b>2</b></div>
     <h2>{상위 섹션의 대상, 짧은 명사구}</h2>
-    <!-- 선택: 상태가 섞인 페이지에서만 (SKILL.md "상태 표시는 제목만으로 내용의 상태를 알 수 없을 때만 붙인다"). 제목 글 뒤와 차례의 같은 줄에 같은 표시를 둔다:
-      <h2>{제목}<span class="st">{제안, 실험 뒤 결정}</span></h2>   <h3>{제목}<span class="st k">{기대 효과}</span></h3>   차례: <a href="#g3">{제목}</a><span class="st">{…}</span> -->
+    <!-- 선택: 상태가 섞인 페이지에서만 (SKILL.md "상태 표시는 제목만으로 내용의 상태를 알 수 없을 때만 붙인다"). 제목 글 앞과 차례의 같은 줄 제목 앞에 같은 표시를 둔다:
+      <h2><span class="st">[{제안}]</span>{제목}</h2>   <h3><span class="st k">[{기대 효과}]</span>{제목}</h3>   차례: <span class="st">[{…}]</span><a href="#g3">{제목}</a> -->
     <div class="beat" id="b21">
       <div class="sub-h"><div class="sub-no">2-1</div><h3>{짧은 명사구}</h3></div>
       <figure class="fig">
@@ -1151,12 +1182,13 @@
   });
 })();
 /* table width: a .res table whose content reaches 70% of its panel fills the panel (.fill); a narrower one stays in the
-   middle with wider column gaps (.narrow). Measured at the base gaps, again after the fonts load and on resize.
+   middle with wider column gaps (.narrow); a table inside an item list (.kv-list) always fills it. Measured at the base gaps, again after the fonts load and on resize.
    It writes the two classes only and adds no text. */
 (function(){
   function fit(){
     Array.prototype.forEach.call(document.querySelectorAll("table.res"), function(t){
       t.classList.remove("fill", "narrow");
+      if (t.closest(".kv-list")) { t.classList.add("fill"); return; }   /* the closing table of an item list spans the list */
       var room = t.parentNode.clientWidth;
       if (!room) return;
       var s = getComputedStyle(t.parentNode);

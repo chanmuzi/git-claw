@@ -299,7 +299,8 @@
   @keyframes land{ 0%, 35%{ background:color-mix(in srgb, var(--brand) 16%, transparent); box-shadow:0 0 0 8px color-mix(in srgb, var(--brand) 16%, transparent); } 100%{ background:transparent; box-shadow:0 0 0 8px transparent; } }
   .landed{ animation:land 1.6s ease-out; border-radius:4px; }
   @media (prefers-reduced-motion: reduce){ .landed{ animation-duration:.8s; animation-timing-function:steps(1, end); } }
-  /* the verdict table (SKILL.md "A verdict table"): td.why holds the bold verdict word, a comma and the reason; the last column links */
+  /* the verdict table: replaced 2026-12-23 by the conclusion section (SKILL.md "The conclusion section"), which adds no CSS of its own.
+     td.why (the bold verdict word, a comma and the reason) stays so older pages render. */
   .res td.why b{ color:var(--ink); font-weight:600; }
   .res td a{ white-space:nowrap; }
   .res td a + a{ margin-left:10px; }
@@ -1105,34 +1106,35 @@
     </div>
   </section>
 
-  <!-- 선택: 접는 참고 절 (SKILL.md "A reference beat may fold"). 표지, 정리, 형광 마무리 줄, 판정표에서 적용하는 행의 링크가 가리키지 않고 대가 절이 아니며
+  <!-- 선택: 접는 참고 절 (SKILL.md "A reference beat may fold"). 표지, 정리, 형광 마무리 줄, 결론 절 항목의 링크가 가리키지 않고 대가 절이 아니며
        뒤 절이 읽는 데 필요로 하지 않는 절만. 긴 페이지에서만 접는다. 요약 줄은 그 절의 .sub-h 그대로이고 오른쪽 끝에 `참고, {무엇이 들었는지}`.
     <details class="beat" id="b{nn}">
       <summary><div class="sub-h"><div class="sub-no">{n-n}</div><h3>{그림의 대상을 말하는 짧은 명사구}</h3><span class="ref">참고, {표 2개}</span></div></summary>
       <figure class="fig tab">…</figure>
     </details> -->
 
-  <!-- 선택: 선택지마다 판단이 있는 페이지 (SKILL.md "A verdict table"). 판정표는 .close 바로 앞, 마지막 절에 있다. 첫 절이 아니다:
-       표지가 이미 결론을 말하고, 본문은 먼저 알아야 하는 것에서 시작해 차례 순서로 읽힌다. 판정표는 위 절들이 다룬 판단을 모은다.
-       판단은 정해진 말(적용, 쓰지 않음, 백로그, 참고값, 보류, 조건부, 기준 행에는 이유 없이 기준)을 굵게 쓰고 쉼표 뒤에 이유 몇 글자, 끝 열은 그 행을 설명한 절의 링크다.
-       표 아래 라벨 열은 표가 담지 못하는 것만 두고 마지막 행은 남은 확인. 자세한 설명이 어디 있는지 말하는 줄은 두지 않는다(차례와 설명 열이 한다).
-  <section class="sec-top single" id="g{n}">
+  <!-- 선택: 결론 절 (SKILL.md "The conclusion section"). 페이지가 할 일로 끝날 때만 두고, .close 바로 앞 마지막 절이다. 첫 절이 아니다:
+       표지가 이미 결론을 말하고, 본문은 먼저 알아야 하는 것에서 시작해 차례 순서로 읽힌다.
+       담는 것은 하기로 한 일과 백로그(나중에 해야 하는 일, 아직 재거나 확인하지 못한 것) 둘뿐이다. 고르지 않은 선택지, 판단 말(적용, 쓰지 않음) 열, 항목 아래 해설은 두지 않는다.
+       하기로 한 일은 위 절이 이미 설명했으므로 값 줄이나 근거 한 문장, 그 절의 링크만. 백로그는 이 절이 유일한 설명 자리라
+       무엇을 위한 일인지와 어떻게 할지를 원문에 있는 만큼 한두 문장으로 쓴다(원문에 없는 세팅, 건수, 날짜는 지어내지 않는다).
+       아래는 기본 모양이고 정해진 양식이 아니다: 한 종류가 길거나 그림이 필요하면 beat 둘로 나누고, 설명이 필요 없는 항목뿐이면 짧은 표로,
+       항목이 없는 종류는 제목째 뺀다. 묶음 제목은 그 주제의 말로 쓴다.
+  <section class="sec-top single concl" id="g{n}">
     <div class="sec-no"><b>{n}</b></div>
-    <h2>{결정을 말하는 짧은 명사구}</h2>
+    <h2>{결론을 말하는 짧은 명사구}</h2>
     <div class="beat">
-      <figure class="fig tab">
-        <table class="res">
-          <thead><tr><th>{선택지}</th><th class="n">{값}</th><th>판단</th><th>설명</th></tr></thead>
-          <tbody>
-            <tr><td>{선택지 1}</td><td class="n">{값}</td><td class="why"><b>적용</b>, {이유 몇 글자}</td><td><a href="#b{nn}">{n-n}</a><a href="#b{nn}">{n-n}</a></td></tr>
-            <tr><td>{선택지 2}</td><td class="n">{값}</td><td class="why"><b>쓰지 않음</b>, {이유 몇 글자}</td><td><a href="#b{nn}">{n-n}</a></td></tr>
-          </tbody>
-        </table>
-      </figure>
+      <div class="kv-list">
+      <h4 class="kv-g">{이번에 반영하는 변경}</h4>
       <dl class="kv">
-        <dt>{표가 담지 못하는 것}</dt><dd>{한두 문장.}</dd>
-        <dt>남은 확인</dt><dd>{확인 못 한 것을 몇 글자로} (<a href="#b{nn}">{n-n}</a>)</dd>
+        <dt>{위 절이 쓴 그대로의 이름}</dt><dd><span class="vl">{지금 값}<span class="ar">→</span>{바꾼 뒤 값}</span>{근거 한 문장} (<a href="#b{nn}">{n-n}</a>)</dd>
+        <dt>{이름}</dt><dd>{근거 한 문장} (<a href="#b{nn}">{n-n}</a>)</dd>
       </dl>
+      <h4 class="kv-g">{백로그}</h4>
+      <dl class="kv">
+        <dt>{나중에 할 일이나 잴 것}</dt><dd>{무엇을 알거나 고치려는 일인지, 어떻게 하거나 무엇이 나오면 끝나는지 한두 문장.}</dd>
+      </dl>
+      </div>
     </div>
   </section> -->
 
